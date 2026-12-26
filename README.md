@@ -1,8 +1,10 @@
 # Code: testing an ecological security pattern in Mizoram, India
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23857098.svg)](https://doi.org/10.5281/zenodo.23857098)
+
 This archive accompanies the article:
 
-> Khiangte, L., Sati, V.P., Zoramkhuma. Testing an ecological security pattern against independent species records in a mountainous shifting-cultivation landscape of the Indo-Burma hotspot. Manuscript under review.
+> Khiangte, L., Sati, V.P., Khuma, Z. Testing an ecological security pattern against independent species records in a mountainous shifting-cultivation landscape of the Indo-Burma hotspot. Manuscript under review.
 
 It holds the code that produces the results reported in the article: the pooled, terrain-corrected Remote Sensing Ecological Index (RSEI) for 35 dry seasons, trend and driver analyses, guild-specific connectivity models, validation with independent species records, and the ecological security pattern (ESP) with restoration scenarios. The tables behind the results are published with the article as Supplementary Data S1–S5; the derived raster layers are not deposited because they can be regenerated from the open inputs with this code; they are available from the corresponding author on request. All input data are openly available and are cited, not redistributed.
 
@@ -55,4 +57,6 @@ The results of version 1.0.0 are unchanged; the revision rebuild reproduced them
 
 ## Licence
 
-MIT License (`LICENSE`). Please cite the article and this archive.
+MIT License (`LICENSE`). Please cite the article and this archive:
+
+> Khiangte, L., Sati, V.P., Khuma, Z., 2026. *Code: testing an ecological security pattern in Mizoram, India* (Version 1.1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.23857098

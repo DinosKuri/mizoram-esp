@@ -1,9 +1,9 @@
 {
   "title": "Code: testing an ecological security pattern in Mizoram, India",
   "upload_type": "software",
-  "description": "<p>Code that produces the results of the article <em>Testing an ecological security pattern against independent species records in a shifting-cultivation mountain of the Indo-Burma hotspot</em> (Khiangte, Sati and Khuma, under review): the pooled, terrain-corrected Remote Sensing Ecological Index (RSEI) for 35 dry seasons (1990–2025), trend and driver analyses, guild-specific connectivity models (least-cost corridors, Circuitscape and Omniscape), validation with independent species records, and the ecological security pattern (ESP) with restoration scenarios. Mizoram, north-east India.</p>",
+  "description": "<p>Code that produces the results of the article <em>Testing an ecological security pattern against independent species records in a mountainous shifting-cultivation landscape of the Indo-Burma hotspot</em> (Khiangte, Sati and Khuma, under review): the pooled, terrain-corrected Remote Sensing Ecological Index (RSEI) for 35 dry seasons (1990–2025), trend and driver analyses, guild-specific connectivity models (least-cost corridors, Circuitscape and Omniscape), validation with independent species records, and the ecological security pattern (ESP) with restoration scenarios. Mizoram, north-east India. Version 1.1.0 adds the scripts for the analyses of the major revision (code/06_revision).</p>",
   "license": "MIT",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Khiangte, Laldinchhuaha",
