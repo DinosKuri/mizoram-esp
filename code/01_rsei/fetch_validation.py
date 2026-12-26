@@ -14,7 +14,7 @@ h=ee.Image('UMD/hansen/global_forest_change_2023_v1_11')
 lossfrac=h.select('loss').reduceResolution(ee.Reducer.mean(),maxPixels=200).reproject(prj)
 lossyr=h.select('lossyear').selfMask().clip(miz.buffer(2000)).reduceResolution(ee.Reducer.max(),maxPixels=200)
 tc=h.select('treecover2000').reduceResolution(ee.Reducer.mean(),maxPixels=200).reproject(prj)
-L={'worldcover':wc,'gedi_rh98':gedi100,'gedi_n':gcount,'loss_year':lossyr}
+L={'worldcover':wc,'gedi_rh98':gedi100,'gedi_n':gcount,'loss_year':lossyr,'loss_frac':lossfrac,'tc2000':tc}
 import os
 old=dict(np.load('validation100.npz')) if os.path.exists('validation100.npz') else {}
 out={}

@@ -1,12 +1,10 @@
 # Code: testing an ecological security pattern in Mizoram, India
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23857099.svg)](https://doi.org/10.5281/zenodo.23857099)
-
 This archive accompanies the article:
 
-> Khiangte, L., Sati, V.P., Khuma, Z. Testing an ecological security pattern against independent species records in a shifting-cultivation mountain of the Indo-Burma hotspot. Manuscript under review.
+> Khiangte, L., Sati, V.P., Zoramkhuma. Testing an ecological security pattern against independent species records in a mountainous shifting-cultivation landscape of the Indo-Burma hotspot. Manuscript under review.
 
-It holds the code that produces the results reported in the article: the pooled, terrain-corrected Remote Sensing Ecological Index (RSEI) for 35 dry seasons, trend and driver analyses, guild-specific connectivity models, validation with independent species records, and the ecological security pattern (ESP) with restoration scenarios. The tables behind the results are published with the article as Supplementary Data S1–S5; the derived raster layers are available from the corresponding author on reasonable request. All input data are openly available and are cited, not redistributed.
+It holds the code that produces the results reported in the article: the pooled, terrain-corrected Remote Sensing Ecological Index (RSEI) for 35 dry seasons, trend and driver analyses, guild-specific connectivity models, validation with independent species records, and the ecological security pattern (ESP) with restoration scenarios. The tables behind the results are published with the article as Supplementary Data S1–S5; the derived raster layers are not deposited because they can be regenerated from the open inputs with this code; they are available from the corresponding author on request. All input data are openly available and are cited, not redistributed.
 
 **Corresponding author:** Laldinchhuaha Khiangte, Department of Geography and Resource Management, Mizoram University, Aizawl 796004, India (khiangtedinchhuaha@gmail.com; ORCID 0009-0003-3258-7299).
 
@@ -21,6 +19,7 @@ code/
     circuitscape_omniscape/       Julia runner for Circuitscape and Omniscape
   04_validation/                  bird (GBIF/eBird) and camera-trap validation
   05_esp_restoration/             ESP zoning and restoration scenarios
+  06_revision/                    analyses added in the major revision (version 1.1.0)
 ```
 
 ## Grid and coordinate system
@@ -40,13 +39,20 @@ All rasters produced by the code use EPSG:32646 (WGS 84 / UTM zone 46N) and one 
 3. **Connectivity (03_connectivity).** `fetch_step3.py`, `district_update.py` → `fallow_age.py`, `hunting_access.py` → `sources.py`, `sources_final.py` → `resistance.py` → `step3_baseline.py` (uses `corridors.py`, `corridor_width.py`) → `cs_prep.py`, then `julia circuitscape_omniscape/cs_run.jl <guild> <radius_cells> <block_size>` → `pinch.py`, `step3_post.py` → `omni_sens_prep.py`, `omni_radius.py`, `step3_sensitivity.py`, `mc_stats.py`, `step3_extra.py`, `hornbill_post.py`.
 4. **Validation (04_validation).** `val_prep.py` → `val_birds.py` → `val_mammals.py`, using the GBIF download https://doi.org/10.15468/dl.vg4anj.
 5. **ESP and restoration (05_esp_restoration).** `esp_zones.py` → `restore.py`.
+6. **Revision analyses (06_revision).** See `code/06_revision/README.md`.
 
 ## Input data
 
 All input data are openly available from their providers (Table S1 of the article): Landsat Collection 2 (USGS), NASADEM, CHIRPS, GHSL, VIIRS night lights, ESA WorldCover, GEDI, ETH canopy height, Hansen Global Forest Change, MODIS fire products, the accessibility surface and GBIF. Protected-area boundaries come from OpenStreetMap (© OpenStreetMap contributors, ODbL) and, for Thorangtlang Wildlife Sanctuary, from the World Database on Protected Areas, whose terms do not allow redistribution; `build_pa_layer.py` rebuilds the layer. District boundaries (2019) are from the Local Government Directory, Government of India. The bamboo-flowering map was digitised from Lallianthanga and Sailo (2012).
 
+## Changes in version 1.1.0
+
+- New folder `code/06_revision` with the scripts for the analyses added in the major revision (sensitivity, power, positional-error, time-consistent driver, decision-rule and restoration-replicate tests).
+- `01_rsei/fetch_validation.py` now also saves the Hansen loss fraction and 2000 tree cover (`loss_frac`, `tc2000`), which the fallow-age check reads.
+- Omniscape note: use `OMNI_SOLVER=cholmod` for the terrestrial and hornbill windows.
+
+The results of version 1.0.0 are unchanged; the revision rebuild reproduced them exactly.
+
 ## Licence
 
-MIT License (`LICENSE`). Please cite the article and this archive:
-
-> Khiangte, L., Sati, V.P., Khuma, Z., 2026. *Code: testing an ecological security pattern in Mizoram, India* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.23857099
+MIT License (`LICENSE`). Please cite the article and this archive.
